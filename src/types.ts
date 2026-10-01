@@ -1,4 +1,7 @@
-import type { Context } from "hono";
+export interface Env {
+  COMPANION_DB: D1Database;
+  COMPANION_NAME?: string;
+  COMPANION_TOKEN?: string;
+}
 
-export type AppContext = Context<{ Bindings: Env }>;
-export type HandleArgs = [AppContext];
+export type JsonObject = Record<string, unknown>;
