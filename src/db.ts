@@ -1,3 +1,4 @@
+export { mcpCallTool, mcpListTools } from "./mcp-client";
 import { DEFAULT_STATE } from "./defaults";
 import type { Env, JsonObject } from "./types";
 
