@@ -8,7 +8,7 @@
   "d1_databases": [
     {
       "binding": "COMPANION_DB",
-      "database_name": "private-companion-db",
+      "database_name": "private-companion",
       "database_id": "3f6900b8-a947-434e-b213-564b815d874a"
     }
   ],
