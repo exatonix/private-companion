@@ -1,16 +1,18 @@
 {
-	"compatibility_date": "2025-10-08",
-	"main": "src/index.ts",
-	"name": "private-companion",
-	"upload_source_maps": true,
-	"observability": {
-		"enabled": true
-	},
-	"d1_databases": [
-		{
-			"binding": "DB",
-			"database_name": "private-companion",
-			"database_id": "3f6900b8-a947-434e-b213-564b815d874a"
-		}
-	]
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "private-companion-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "COMPANION_DB",
+      "database_name": "private-companion-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ],
+  "vars": {
+    "COMPANION_NAME": "Private Companion"
+  }
 }

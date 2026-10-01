@@ -1,72 +1,49 @@
-# OpenAPI Template
+# Private Companion — Cloudflare Remote MCP
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/chanfana-openapi-template)
+This is the cloud-first version of the Private Companion. It is a real remote MCP server using Cloudflare Workers + D1, with a `/mcp` Streamable HTTP endpoint and persistent state.
 
-![OpenAPI Template Preview](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/91076b39-1f5b-46f6-7f14-536a6f183000/public)
+## What is included
 
-<!-- dash-content-start -->
+- Independent module toggles: no parent/child dependency logic.
+- Persona and preferred terms.
+- Voice profile state: female, feminine-androgynous, trans-feminine.
+- Voice style state: neutral, soft, warm, deep, husky, dominant, submissive-style.
+- Voice selection modes: single, alternating, blended, contextual.
+- Conversation mode toggles: casual, affectionate, romantic, flirting, teasing, suggestive, intimate, adult_roleplay, sexting, dirty_talk, kink_fetish, power_dynamic, dominant, submissive, switch.
+- Optional emotional/psychological context modules: mood, reflection, safe conversation, past experiences, trauma context, boundaries.
+- Persistent memory in D1.
+- External MCP Gateway registry.
+- Basic remote Streamable HTTP MCP list/call support.
+- Optional bearer token authentication.
 
-This is a Cloudflare Worker with OpenAPI 3.1 Auto Generation and Validation using [chanfana](https://github.com/cloudflare/chanfana) and [Hono](https://github.com/honojs/hono).
+## Important
 
-This is an example project made to be used as a quick start into building OpenAPI compliant Workers that generates the
-`openapi.json` schema automatically from code and validates the incoming request to the defined parameters or request body.
+This is an orchestration layer, not an LLM or TTS model. It stores Companion state and exposes MCP tools. AI/STT/TTS providers can be connected separately.
 
-This template includes various endpoints, a D1 database, and integration tests using [Vitest](https://vitest.dev/) as examples. In endpoints, you will find [chanfana D1 AutoEndpoints](https://chanfana.com/endpoints/auto/d1) and a [normal endpoint](https://chanfana.com/endpoints/defining-endpoints) to serve as examples for your projects.
+The configuration contains adult/romantic mode flags, but content generation must still respect the safety boundaries of the model/client using this MCP.
 
-Besides being able to see the OpenAPI schema (openapi.json) in the browser, you can also extract the schema locally no hassle by running this command `npm run schema`.
+## Cloudflare free-tier reality
 
-<!-- dash-content-end -->
+Cloudflare Workers Free currently allows 100,000 requests/day. D1 Free currently allows 5 million rows read/day and 100,000 rows written/day. These are service quotas, not a promise of unlimited traffic.
 
-> [!IMPORTANT]
-> When using C3 to create this project, select "no" when it asks if you want to deploy. You need to follow this project's [setup steps](https://github.com/cloudflare/templates/tree/main/openapi-template#setup-steps) before deploying.
+## Dashboard deployment (phone-friendly)
 
-## Getting Started
+1. Create a Cloudflare account.
+2. Create a D1 database named `private-companion-db`.
+3. Run the SQL in `migrations/0001_init.sql` against that D1 database (Cloudflare dashboard supports D1 SQL execution).
+4. Create a Worker named `private-companion-mcp` and upload/deploy this project through your connected Git provider or Cloudflare's build/deploy flow.
+5. Set the D1 binding `COMPANION_DB` to the created database.
+6. Optional but recommended: create a Worker secret named `COMPANION_TOKEN`. The server will then require `Authorization: Bearer <token>` on `/mcp`.
+7. Cloudflare gives the Worker a `*.workers.dev` HTTPS URL. The MCP endpoint is `/mcp`; health check is `/health`.
 
-Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
+## GitHub
 
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/openapi-template
-```
+GitHub is for source/version control. It is not the runtime. Cloudflare is the runtime.
 
-A live public deployment of this template is available at [https://openapi-template.templates.workers.dev](https://openapi-template.templates.workers.dev)
+## Future extensions
 
-## Setup Steps
-
-1. Install the project dependencies with a package manager of your choice:
-   ```bash
-   npm install
-   ```
-2. Create a [D1 database](https://developers.cloudflare.com/d1/get-started/) with the name "openapi-template-db":
-   ```bash
-   npx wrangler d1 create openapi-template-db
-   ```
-   ...and update the `database_id` field in `wrangler.json` with the new database ID.
-3. Run the following db migration to initialize the database (notice the `migrations` directory in this project):
-   ```bash
-   npx wrangler d1 migrations apply DB --remote
-   ```
-4. Deploy the project!
-   ```bash
-   npx wrangler deploy
-   ```
-5. Monitor your worker
-   ```bash
-   npx wrangler tail
-   ```
-
-## Testing
-
-This template includes integration tests using [Vitest](https://vitest.dev/). To run the tests locally:
-
-```bash
-npm run test
-```
-
-Test files are located in the `tests/` directory, with examples demonstrating how to test your endpoints and database interactions.
-
-## Project structure
-
-1. Your main router is defined in `src/index.ts`.
-2. Each endpoint has its own file in `src/endpoints/`.
-3. Integration tests are located in the `tests/` directory.
-4. For more information read the [chanfana documentation](https://chanfana.com/), [Hono documentation](https://hono.dev/docs), and [Vitest documentation](https://vitest.dev/guide/).
+- OAuth for MCP clients.
+- Rich web control panel.
+- Provider adapters for LLM/STT/TTS.
+- Better semantic memory using a vector database.
+- More complete MCP client session handling for stateful third-party MCP servers.
