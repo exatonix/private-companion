@@ -9,7 +9,7 @@
     {
       "binding": "COMPANION_DB",
       "database_name": "private-companion-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "3f6900b8-a947-434e-b213-564b815d874a"
     }
   ],
   "vars": {
