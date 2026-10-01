@@ -1,22 +1,20 @@
 {
-  "name": "private-companion-cloudflare-mcp",
+  "name": "private-companion",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "db:migrate:local": "wrangler d1 migrations apply COMPANION_DB --local",
-    "db:migrate:remote": "wrangler d1 migrations apply COMPANION_DB --remote"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.2.0",
     "agents": "^0.24.0",
-    "zod": "^4.2.0"
+    "zod": "^4.6.5"
   },
   "devDependencies": {
-    "wrangler": "^4.143.0",
-    "typescript": "^5.9.2",
-    "@cloudflare/workers-types": "^5.20260930.2"
+    "@cloudflare/workers-types": "^5.20261001.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.145.0"
   }
 }
